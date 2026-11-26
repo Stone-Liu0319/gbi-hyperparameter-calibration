@@ -1,0 +1,20 @@
+# R session and IDE files
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+
+# Generated simulation output (keep source code tracked)
+*.RData
+*.rds
+*.RDS
+results/
+output/
+plots/
+
+# Compiled Stan / C++ files and system artefacts
+*.o
+*.so
+*.dll
+*.dylib
+.DS_Store
