@@ -1,6 +1,4 @@
-# Bayesian estimation of inference hyperparameters in generalised Bayesian inference
-
-Code associated with the paper **Bayesian inference for the learning rate in generalised Bayesian inference**.
+Code associated with the paper **Bayesian inference for the learning rate in generalised Bayesian inference**.https://arxiv.org/abs/2506.12532
 
 ## Code organisation
 
