@@ -379,9 +379,12 @@ for (i_calib in seq_along(calib_size)) {
   w_prod[, i_calib] <- estimate_KL_predictive(b_prod_post_T, c_size, post_phi_base)
   w_pool[, i_calib] <- estimate_KL_predictive(b_pool_post_T, c_size, post_phi_base)
 
-  # Use the discrete candidate maximiser, as in b_KL_new_prod1 in the original.
-  b_KL_new_prod[i_calib] <- b_candidate[which.max(w_prod[, i_calib])]
-  b_KL_new_pool[i_calib] <- b_candidate[which.max(w_pool[, i_calib])]
+  # Smooth the predictive scores and maximise each on the fine b grid.
+  fit_prod <- smooth.spline(b_candidate, w_prod[, i_calib], spar = 0.3)
+  fit_pool <- smooth.spline(b_candidate, w_pool[, i_calib], spar = 0.3)
+
+  b_KL_new_prod[i_calib] <- b_grid[which.max(predict(fit_prod, b_grid)$y)]
+  b_KL_new_pool[i_calib] <- b_grid[which.max(predict(fit_pool, b_grid)$y)]
 }
 
 # Save the results needed to reproduce the plots without rerunning Stan.
