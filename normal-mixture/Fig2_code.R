@@ -235,9 +235,7 @@ for (i_b in seq_along(b_candidate)) {
 
 density_smooth <- smooth.spline(b_candidate, density_at_phi_tilde, spar = 0.3)
 # Keep the final choice in the original script: maximise over b_candidate.
-tilde_s_1_inf <- b_grid[which.max(density_at_phi_tilde)]
-# The alternative smoothed maximiser is:
-# b_grid[which.max(predict(density_smooth, b_grid)$y)]
+tilde_s_1_inf <- b_grid[which.max(predict(density_smooth, b_grid)$y)]
 
 
 # 7. KL estimators ------------------------------------------------------------
