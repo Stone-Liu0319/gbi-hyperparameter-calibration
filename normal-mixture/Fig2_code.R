@@ -31,17 +31,14 @@ warmup <- 1000
 thin <- 1
 epsilon <- 1e-8
 
-# The parameter KL estimator is not used in the final plots.
-# Set TRUE if you also want to compute the earlier estimator.
-run_parameter_KL <- FALSE
+run_parameter_KL <- TRUE
 
-# No original MCMC seed is recorded in the supplied script.
 # set.seed(your_original_seed)
 
 stopifnot(length(Z_train_mod) == n, length(Y_train_mod) == m,
           length(Z_calib_mod) >= max(calib_size))
 
-# Data generators (not used to replace the original saved datasets).
+# Data generators 
 generate_Z <- function(seed, n, phi, sigma) {
   set.seed(seed)
   return(rnorm(n, mean = phi, sd = sigma))
