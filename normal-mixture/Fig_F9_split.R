@@ -126,7 +126,7 @@ for (i_data in seq_len(num_data)) {
   }
 }
 
-save(log_prod_pp_split, log_pool_pp_split, file="FigE9_calibration.RData")
+save(log_prod_pp_split, log_pool_pp_split, file="FigF9_calibration.RData")
 
 # ----- 4. Estimate b (maximiser and hyperposterior mean) -----
 b_opt_prod <- b_opt_pool <- b_pm_prod <- b_pm_pool <-
@@ -151,7 +151,7 @@ for (i_data in seq_len(num_data)) {
 }
 
 save(b_opt_prod, b_pm_prod, b_opt_pool, b_pm_pool,
-     file="FigE9_b_estimates.RData")
+     file="FigF9_b_estimates.RData")
 
 # ----- 5. Independent test datasets (same tests for all methods) -----
 Z_test <- array(NA_real_, c(n, num_test, num_data))
@@ -226,7 +226,7 @@ for (i_data in seq_len(num_data)) {
 }
 
 save(log_split_test, log_split_bayes, log_split_cut,
-     file="FigE9_test_scores.RData")
+     file="FigF9_test_scores.RData")
 
 # ----- 7. Expected LOG predictive-density differences -----
 # Average across the 30 test datasets BEFORE subtracting the reference.
@@ -252,11 +252,11 @@ for (method in 1:4) {
   colnames(delta_cut[[method]]) <- train_prop
 }
 
-save(delta_bayes, delta_cut, file="FigE9_logscore_differences.RData")
+save(delta_bayes, delta_cut, file="FigF9_logscore_differences.RData")
 
-# ----- 8. Figure E9: 2 x 2 expected-log-score panels -----
+# ----- 8. Figure F9: 2 x 2 expected-log-score panels -----
 # Hyperposterior MEAN plug-in: same style as the original final plot.
-pdf("FigE9_logscore_mean.pdf", width=10, height=7)
+pdf("FigF9_logscore_mean.pdf", width=10, height=7)
 par(mfrow=c(2,2), mar=c(4,4,3,1))
 for (method in c(2,4)) {
   for (reference in c("Bayes", "Cut")) {
@@ -270,7 +270,7 @@ for (method in c(2,4)) {
 dev.off()
 
 # Calibration maximiser plug-in: analogous figure.
-pdf("FigE9_logscore_mode.pdf", width=10, height=7)
+pdf("FigF9_logscore_mode.pdf", width=10, height=7)
 par(mfrow=c(2,2), mar=c(4,4,3,1))
 for (method in c(1,3)) {
   for (reference in c("Bayes", "Cut")) {
