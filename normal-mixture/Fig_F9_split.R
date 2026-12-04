@@ -1,4 +1,4 @@
-# Appendix Figure E9: Normal mixture example
+# Appendix Figure F9: Normal mixture example
 # One R script. Put biased_b_eta.stan in the same working directory.
 # Requires: install.packages("rstan") and a working RStan toolchain.
 
