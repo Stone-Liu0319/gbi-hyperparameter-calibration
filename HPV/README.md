@@ -18,6 +18,3 @@ cd HPV
 Rscript smi_eta.R
 ```
 
-Across 100 random splits, the script fits on training counts, selects $\eta$ using calibration counts, and refits on the combined data before scoring the held-out test counts. Scores sum the log marginal predictive probabilities across populations.
-
-The script saves `hpv_rep.RData`. `eta_est` contains the posterior-mean and best-grid learning rates. `pred_est` contains the test log scores. For Figure F.19-style comparisons, use `pred_est$mean - pred_est$cut` and `pred_est$mean - pred_est$bayes`. Zero denotes a tie.
